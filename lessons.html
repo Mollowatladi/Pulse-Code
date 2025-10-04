@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <style>
+      .colored-text {
+    color: red; /* You can change this to any color you like */
+  }
+      /* General styling */
+      body {
+        background-image: url("rev.jpg"); /* Use the relative path */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh;
+        margin: 0;
+      }
+      ol{
+        background-color: rgba(255, 255, 255, 0.8); /* Transparent white background for readability */
+        padding: 20px;
+        border-radius: 11px; /* Rounded corners */
+        width: 52%; /* Adjust the width of the container */
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Adds a shadow effect */
+        margin: 0 auto;
+        text-align: center;
+      }
+      
+      header {
+        background-color: #333;
+        padding: 10px;
+        text-align: center;
+        color: white;
+      }
+      h1 {
+        text-align: center;
+        color:#1b6704;
+        padding: 20px;
+      }
+
+      /* Flexbox container for the videos and their related contents */
+      .video-section {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start; /* Align items at the top */
+        padding: 20px;
+      }
+      .video-container {
+        width: 30%;
+        text-align: center;
+        background-color: #fff;
+        padding: 15px;
+        border: 1px solid #ccc;
+        margin: 10px;
+      }
+
+      /* Video and document styles */
+      video {
+        width: 100%;
+      }
+      .document {
+        display: block;
+        width: 100px;
+        height: 100px;
+        background-color: lightgray;
+        margin: 10px auto;
+        text-align: center;
+        padding-top: 40px; /* Center text vertically */
+      }
+
+      /* Link styling */
+      .link {
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h2>Lessons</h2>
+    </header>
+    <div class="instructions-container">
+      <div class="centered-link-flex">
+
+    <h1>Here you’ll find videos that explain natural selection, diffusion, and the human ear step by step.</h1>
+    <ol>
+        <div>Watch each video carefully in the order they are presented.
+        <div> After finishing a video, go to the Assessments Page.
+        <div> Complete the assessment that matches the video you just watched.
+        <div> Continue this process until you’ve completed all lessons and assessments.
+      </ol>
+    
+    
+    <!-- Video Section with three videos and appropriate document/link -->
+    <div class="video-section">
+      <!-- Lesson 1 -->
+      <div class="video-container">
+        <h3>Natural selection lesson</h3>
+        <video controls>
+          <source src="NaturalSelection.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+       
+      </div>
+
+      <!-- Lesson 2 -->
+      <div class="video-container">
+        <h3>Diffusion lesson</h3>
+        <video controls>
+          <source src="Diffusion.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+       
+      </div>
+
+      <!-- Lesson 3 -->
+      <div class="video-container">
+        <h3>Human ear lesson</h3>
+        <video controls>
+          <source src="HumanEar.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        
+      </div>
+    </div>
+
+    <footer>
+      <p>All rights reserved &copy; 2025</p>
+    </footer>
+  </body>
+</html>
+

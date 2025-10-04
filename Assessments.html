@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessments</title>
+  <style>
+    body , html{
+        background-image: url("rev.jpg"); /* Use the relative path */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      height: 100vb;
+    }
+
+    .instruction {
+      border: 2px solid rgba(0, 0, 0, 0.2); /* transparent-like border */
+      background-color: rgba(255, 255, 255, 0.6); /* slight transparency */
+      padding: 15px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    .instruction h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap; /* makes it mobile-friendly */
+    }
+
+    .card {
+      width: 200px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+      background-color: white;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 3px 3px 12px rgba(0,0,0,0.2);
+    }
+
+    .card a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #1b6704;
+    }
+  </style>
+</head>
+<body>
+  <!-- Instruction Heading -->
+  <div class="instruction">
+    <h2>Dear Students, please start the online assessments provided below and also download the diffusion assessment.</h2>
+  </div>
+
+  <div class="container">
+    <!-- Natural Selection -->
+    <div class="card">
+      <h3>Natural Selection</h3>
+      <p><a href="https://www.bookwidgets.com/play/eqOc0QoA-iQAFU7vc_gAAA/6G74A6L/natural-selecti?teacher_id=5770464823083008">Start Assessment</a></p>
+    </div>
+
+    <!-- Diffusion (Downloadable Document) -->
+    <div class="card">
+      <h3>Diffusion</h3>
+      <p><a href="DIFFUSION.docx" download>Download Assessment</a></p>
+    </div>
+
+    <!-- Human Ear -->
+    <div class="card">
+      <h3>Human Ear</h3>
+      <p><a href="https://www.bookwidgets.com/play/Cz_87-p_-iQAFRC7a_gAAA/UG8FUUA/the-human-ear?teacher_id=5770464823083008">Start Assessment</a></p>
+    </div>
+  </div>
+
+</body>
+</html>

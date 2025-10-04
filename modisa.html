@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulations</title>
+  <style>
+    body , html{
+        background-image: url("rev.jpg"); /* Use the relative path */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      height: 100vb;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    .simulations-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .simulation-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 250px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .simulation-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .simulation-card a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 15px;
+      background: #1b6704;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.2s ease;
+    }
+
+    .simulation-card a:hover {
+      background: #1b6704;
+    }
+  </style>
+</head>
+<body>
+  <h1>Science Simulations</h1>
+  <p>Click on a simulation below to explore Natural Selection, Diffusion, and the Human Ear.</p>
+
+  <div class="simulations-container">
+    <div class="simulation-card">
+      <h2>Natural Selection</h2>
+      <a href="natural.html" target="_blank">Open Simulation</a>
+    </div>
+
+    <div class="simulation-card">
+      <h2>Diffusion</h2>
+      <a href="https://claude.ai/public/artifacts/4dbe32f5-f2d8-4d9d-b1e3-1c95969a7ebd" target="_blank">Open Simulation</a>
+    </div>
+
+    <div class="simulation-card">
+      <h2>Gene expression</h2>
+      <a href="gene.html" target="_blank">Open Simulation</a>
+    </div>
+  </div>
+</body>
+</html>

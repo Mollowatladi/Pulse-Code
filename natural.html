@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Selection: Environmental Pressure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .principle-focus {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .simulation-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .environment-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .env-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            color: white;
+            min-width: 180px;
+        }
+        
+        .clean-btn {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .polluted-btn {
+            background: linear-gradient(45deg, #424242, #212121);
+            box-shadow: 0 4px 15px rgba(66, 66, 66, 0.3);
+        }
+        
+        .env-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .env-btn.active {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        .forest {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            border-radius: 15px;
+            transition: all 1s ease;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .clean-forest {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c8);
+        }
+        
+        .polluted-forest {
+            background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+        }
+        
+        .tree {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            transition: all 1s ease;
+        }
+        
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 25px;
+            border-radius: 6px;
+            transition: all 1s ease;
+        }
+        
+        .clean-forest .tree-trunk {
+            background: #8B4513;
+        }
+        
+        .polluted-forest .tree-trunk {
+            background: #333;
+        }
+        
+        .tree-canopy {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 60px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            transition: all 1s ease;
+        }
+        
+        .clean-forest .tree-canopy {
+            background: radial-gradient(circle at 30% 30%, #90EE90, #228B22);
+        }
+        
+        .polluted-forest .tree-canopy {
+            background: radial-gradient(circle at 30% 30%, #444, #222);
+        }
+        
+        .moth {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50% 50% 20% 20%;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            animation: flutter 2s ease-in-out infinite alternate;
+            border: 3px solid transparent;
+        }
+        
+        @keyframes flutter {
+            0% { transform: translateY(0px) rotate(-2deg); }
+            100% { transform: translateY(-5px) rotate(2deg); }
+        }
+        
+        .light-moth {
+            background: radial-gradient(circle at 30% 30%, #f5f5f5, #d3d3d3);
+            box-shadow: 0 0 10px rgba(245, 245, 245, 0.5);
+        }
+        
+        .dark-moth {
+            background: radial-gradient(circle at 30% 30%, #333, #111);
+            box-shadow: 0 0 10px rgba(51, 51, 51, 0.5);
+        }
+        
+        .moth.vulnerable {
+            border-color: #ff4444;
+            animation: danger 0.5s ease-in-out infinite alternate;
+            box-shadow: 0 0 15px #ff4444;
+        }
+        
+        .moth.protected {
+            border-color: #44ff44;
+            box-shadow: 0 0 15px #44ff44;
+        }
+        
+        @keyframes danger {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-3px) scale(1.1); }
+        }
+        
+        .moth:hover {
+            transform: scale(1.3) translateY(-5px);
+            z-index: 10;
+        }
+        
+        .bird {
+            position: absolute;
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            border-radius: 50% 50% 0 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 15;
+            animation: fly 4s linear infinite;
+        }
+        
+        .bird::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 12px;
+            background: #FF8C00;
+            border-radius: 2px;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+        }
+        
+        .bird::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: -15px;
+            width: 70px;
+            height: 8px;
+            background: linear-gradient(45deg, #696969, #808080);
+            border-radius: 4px;
+            animation: flap 0.5s ease-in-out infinite alternate;
+        }
+        
+        @keyframes fly {
+            0% { 
+                left: -50px; 
+                top: 20%; 
+                transform: rotate(5deg);
+            }
+            25% { 
+                left: 25%; 
+                top: 30%; 
+                transform: rotate(-2deg);
+            }
+            50% { 
+                left: 50%; 
+                top: 15%; 
+                transform: rotate(3deg);
+            }
+            75% { 
+                left: 75%; 
+                top: 35%; 
+                transform: rotate(-1deg);
+            }
+            100% { 
+                left: 110%; 
+                top: 25%; 
+                transform: rotate(5deg);
+            }
+        }
+        
+        @keyframes flap {
+            0% { transform: scaleY(1) rotateZ(0deg); }
+            100% { transform: scaleY(0.7) rotateZ(2deg); }
+        }
+        
+        .bird.hunting {
+            animation: hunt 1s ease-in-out;
+        }
+        
+        @keyframes hunt {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(1); }
+        }
+        
+        .bird-controls {
+            text-align: center;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+        }
+        
+        .bird-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+        
+        .bird-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+        }
+        
+        .predator-info {
+            background: rgba(139, 69, 19, 0.2);
+            border: 2px solid #8B4513;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .bird-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .survival-analysis {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .survival-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .survival-card.high-survival {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid #4CAF50;
+        }
+        
+        .survival-card.low-survival {
+            background: rgba(244, 67, 54, 0.2);
+            border: 2px solid #f44336;
+        }
+        
+        .survival-rate {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .high-rate { color: #4CAF50; }
+        .low-rate { color: #f44336; }
+        
+        .predation-controls {
+            text-align: center;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+        }
+        
+        .predation-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .predation-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        .explanation {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            line-height: 1.6;
+        }
+        
+        .explanation h2 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .environment-status {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.5s ease;
+        }
+        
+        .status-clean {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+        }
+        
+        .status-polluted {
+            background: linear-gradient(45deg, #424242, #212121);
+        }
+        
+        @media (max-width: 768px) {
+            .environment-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .survival-analysis {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Natural Selection Principle</h1>
+            <p><strong>Environmental Pressure Determines Survival</strong></p>
+            <div class="principle-focus">
+                SELECTION: How environmental factors determine which organisms survive and reproduce
+            </div>
+        </div>
+        
+        <div class="simulation-container">
+            <div class="environment-controls">
+                <button class="env-btn clean-btn active" onclick="setEnvironment('clean')">
+                    🌿 Clean Environment
+                </button>
+                <button class="env-btn polluted-btn" onclick="setEnvironment('polluted')">
+                    🏭 Polluted Environment
+                </button>
+            </div>
+            
+            <div class="environment-status status-clean" id="environmentStatus">
+                Clean Forest - Light bark favors light-colored moths
+            </div>
+            
+            <div class="forest clean-forest" id="forest">
+                <!-- Trees and moths will be generated here -->
+            </div>
+            
+            <div class="survival-analysis">
+                <div class="survival-card high-survival" id="lightSurvival">
+                    <div class="survival-rate high-rate" id="lightRate">80%</div>
+                    <div><strong>Light Moths</strong></div>
+                    <div id="lightStatus">High Survival Rate</div>
+                </div>
+                <div class="survival-card low-survival" id="darkSurvival">
+                    <div class="survival-rate low-rate" id="darkRate">20%</div>
+                    <div><strong>Dark Moths</strong></div>
+                    <div id="darkStatus">Low Survival Rate</div>
+                </div>
+            </div>
+            
+            <div class="predation-controls">
+                <p><strong>Simulate Predation:</strong> Click moths to see how camouflage affects survival</p>
+                <button class="predation-btn" onclick="resetMoths()">🔄 Reset Moths</button>
+                <button class="predation-btn" onclick="highlightVulnerable()">⚠️ Show Vulnerable</button>
+            </div>
+            
+            <div class="bird-controls">
+                <p><strong>🐦 Predator Control:</strong></p>
+                <button class="bird-btn" onclick="addBird()">Add Bird Predator</button>
+                <button class="bird-btn" onclick="autoPredation()">Auto Hunt Mode</button>
+                <button class="bird-btn" onclick="clearBirds()">Remove Birds</button>
+                
+                <div class="predator-info">
+                    <div><strong>🎯 Bird Hunting Behavior</strong></div>
+                    <div>Birds spot moths more easily when they contrast with the background</div>
+                    <div class="bird-stats">
+                        <div class="stat">
+                            <div class="stat-number" id="birdsActive">0</div>
+                            <div>Active Birds</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="totalCaught">0</div>
+                            <div>Moths Caught</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="explanation">
+            <h2>Selection: Environmental Pressure Determines Survival</h2>
+            <div id="explanationText">
+                <p><strong>The Selection Principle:</strong> Environmental factors create selective pressure that determines which individuals are more likely to survive and reproduce.</p>
+                
+                <p><strong>In Clean Environment:</strong> Light tree bark creates selective pressure AGAINST dark moths (easily spotted by predators) and FOR light moths (camouflaged).</p>
+                
+                <p><strong>In Polluted Environment:</strong> Dark, soot-covered bark reverses the selective pressure - now favoring dark moths and working against light moths.</p>
+                
+                <p><strong>Real Predators in Action:</strong> Birds are the main predators of peppered moths. Watch how they hunt more successfully when moths are poorly camouflaged against the tree bark.</p>
+                
+                <p><strong>Hunting Success:</strong> Bird vision is excellent at detecting contrasts. In clean environments, birds easily spot dark moths but struggle to find light moths. This selective predation pressure is what drives evolutionary change.</p>
+                
+                <p><strong>Try This:</strong> Add bird predators and watch their hunting patterns. Notice how environmental camouflage directly affects which moths get caught!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let moths = [];
+        let birds = [];
+        let currentEnvironment = 'clean';
+        let vulnerabilityHighlighted = false;
+        let autoHuntMode = false;
+        let totalCaught = 0;
+        
+        // Initialize simulation
+        function initializeSimulation() {
+            createTrees();
+            createMoths();
+            updateSurvivalRates();
+            updateBirdStats();
+        }
+        
+        function createTrees() {
+            const forest = document.getElementById('forest');
+            // Clear existing trees
+            const existingTrees = forest.querySelectorAll('.tree');
+            existingTrees.forEach(tree => tree.remove());
+            
+            // Create trees for camouflage background
+            for (let i = 0; i < 10; i++) {
+                const tree = document.createElement('div');
+                tree.className = 'tree';
+                
+                const trunk = document.createElement('div');
+                trunk.className = 'tree-trunk';
+                
+                const canopy = document.createElement('div');
+                canopy.className = 'tree-canopy';
+                
+                tree.appendChild(trunk);
+                tree.appendChild(canopy);
+                
+                // Position trees randomly
+                tree.style.left = `${Math.random() * 85 + 5}%`;
+                tree.style.top = `${Math.random() * 75 + 15}%`;
+                
+                forest.appendChild(tree);
+            }
+        }
+        
+        function createMoths() {
+            const forest = document.getElementById('forest');
+            
+            // Clear existing moths
+            moths.forEach(moth => moth.element.remove());
+            moths = [];
+            
+            // Create equal numbers of light and dark moths
+            for (let i = 0; i < 8; i++) {
+                createMoth('light');
+                createMoth('dark');
+            }
+        }
+        
+        function createMoth(type) {
+            const forest = document.getElementById('forest');
+            const moth = document.createElement('div');
+            moth.className = `moth ${type}-moth`;
+            
+            // Random position avoiding edges
+            moth.style.left = `${Math.random() * 80 + 10}%`;
+            moth.style.top = `${Math.random() * 70 + 15}%`;
+            
+            // Add click event for predation simulation
+            moth.onclick = function() {
+                simulatePredation(this, type);
+            };
+            
+            forest.appendChild(moth);
+            moths.push({element: moth, type: type, alive: true});
+            
+            // Apply vulnerability highlighting if active
+            if (vulnerabilityHighlighted) {
+                updateMothVulnerability(moth, type);
+            }
+        }
+        
+        function simulatePredation(mothElement, type) {
+            const survivalChance = getSurvivalChance(type);
+            
+            if (Math.random() > survivalChance) {
+                // Moth is "caught" by predator
+                mothElement.style.opacity = '0.3';
+                mothElement.style.transform = 'scale(0.5)';
+                mothElement.onclick = null;
+                
+                // Remove from moths array
+                const mothIndex = moths.findIndex(m => m.element === mothElement);
+                if (mothIndex > -1) {
+                    moths[mothIndex].alive = false;
+                }
+                
+                setTimeout(() => {
+                    mothElement.remove();
+                }, 500);
+            } else {
+                // Moth survives - show success
+                mothElement.style.borderColor = '#44ff44';
+                mothElement.style.boxShadow = '0 0 20px #44ff44';
+                setTimeout(() => {
+                    mothElement.style.borderColor = 'transparent';
+                    mothElement.style.boxShadow = type === 'light' ? '0 0 10px rgba(245, 245, 245, 0.5)' : '0 0 10px rgba(51, 51, 51, 0.5)';
+                }, 1000);
+            }
+        }
+        
+        function getSurvivalChance(type) {
+            if (currentEnvironment === 'clean') {
+                return type === 'light' ? 0.8 : 0.2;
+            } else {
+                return type === 'light' ? 0.2 : 0.8;
+            }
+        }
+        
+        function setEnvironment(env) {
+            const forest = document.getElementById('forest');
+            const environmentStatus = document.getElementById('environmentStatus');
+            const cleanBtn = document.querySelector('.clean-btn');
+            const pollutedBtn = document.querySelector('.polluted-btn');
+            
+            currentEnvironment = env;
+            
+            // Update button states
+            cleanBtn.classList.remove('active');
+            pollutedBtn.classList.remove('active');
+            
+            if (env === 'clean') {
+                forest.classList.remove('polluted-forest');
+                forest.classList.add('clean-forest');
+                environmentStatus.textContent = 'Clean Forest - Light bark favors light-colored moths';
+                environmentStatus.className = 'environment-status status-clean';
+                cleanBtn.classList.add('active');
+                
+                updateExplanation('clean');
+            } else {
+                forest.classList.remove('clean-forest');
+                forest.classList.add('polluted-forest');
+                environmentStatus.textContent = 'Polluted Forest - Dark bark favors dark-colored moths';
+                environmentStatus.className = 'environment-status status-polluted';
+                pollutedBtn.classList.add('active');
+                
+                updateExplanation('polluted');
+            }
+            
+            updateSurvivalRates();
+            
+            // Clean up birds when environment changes
+            birds = birds.filter(bird => document.body.contains(bird.element));
+            updateBirdStats();
+            
+            // Update moth vulnerability if highlighting is active
+            if (vulnerabilityHighlighted) {
+                highlightVulnerable();
+            }
+        }
+        
+        function updateSurvivalRates() {
+            const lightRate = document.getElementById('lightRate');
+            const darkRate = document.getElementById('darkRate');
+            const lightStatus = document.getElementById('lightStatus');
+            const darkStatus = document.getElementById('darkStatus');
+            const lightSurvival = document.getElementById('lightSurvival');
+            const darkSurvival = document.getElementById('darkSurvival');
+            
+            if (currentEnvironment === 'clean') {
+                lightRate.textContent = '80%';
+                darkRate.textContent = '20%';
+                lightStatus.textContent = 'High Survival Rate';
+                darkStatus.textContent = 'Low Survival Rate';
+                
+                lightRate.className = 'survival-rate high-rate';
+                darkRate.className = 'survival-rate low-rate';
+                lightSurvival.className = 'survival-card high-survival';
+                darkSurvival.className = 'survival-card low-survival';
+            } else {
+                lightRate.textContent = '20%';
+                darkRate.textContent = '80%';
+                lightStatus.textContent = 'Low Survival Rate';
+                darkStatus.textContent = 'High Survival Rate';
+                
+                lightRate.className = 'survival-rate low-rate';
+                darkRate.className = 'survival-rate high-rate';
+                lightSurvival.className = 'survival-card low-survival';
+                darkSurvival.className = 'survival-card high-survival';
+            }
+        }
+        
+        function updateExplanation(env) {
+            const explanationText = document.getElementById('explanationText');
+            
+            if (env === 'clean') {
+                explanationText.innerHTML = `
+                    <p><strong>Current Selection Pressure:</strong> Clean, light-colored tree bark creates an environment where light moths blend in (camouflage) while dark moths stand out.</p>
+                    
+                    <p><strong>Survival Advantage:</strong> Light moths have an 80% survival rate because predators can't easily spot them. Dark moths only have 20% survival because they're highly visible.</p>
+                    
+                    <p><strong>Selection in Action:</strong> Click on moths to simulate predation. Notice how the environmental pressure determines which color survives better!</p>
+                `;
+            } else {
+                explanationText.innerHTML = `
+                    <p><strong>Changed Selection Pressure:</strong> Pollution has darkened tree bark with soot, completely reversing the selective advantage.</p>
+                    
+                    <p><strong>New Survival Pattern:</strong> Dark moths now have the 80% survival rate (camouflaged against dark bark) while light moths drop to 20% survival (highly visible).</p>
+                    
+                    <p><strong>Key Point:</strong> The same genetic variation (light vs dark color) has opposite survival values depending on environmental conditions. This is how environmental pressure drives evolution!</p>
+                `;
+            }
+        }
+        
+        function resetMoths() {
+            createMoths();
+            vulnerabilityHighlighted = false;
+            totalCaught = 0;
+            updateBirdStats();
+        }
+        
+        function addBird() {
+            const forest = document.getElementById('forest');
+            const bird = document.createElement('div');
+            bird.className = 'bird';
+            
+            // Start bird off-screen
+            bird.style.left = '-50px';
+            bird.style.top = `${Math.random() * 60 + 10}%`;
+            
+            forest.appendChild(bird);
+            birds.push({element: bird, hunting: false});
+            
+            // Start hunting after bird flies into view
+            setTimeout(() => {
+                startHunting(bird);
+            }, 2000);
+            
+            updateBirdStats();
+        }
+        
+        function startHunting(birdElement) {
+            const huntInterval = setInterval(() => {
+                if (!document.body.contains(birdElement)) {
+                    clearInterval(huntInterval);
+                    return;
+                }
+                
+                const livingMoths = moths.filter(moth => moth.alive);
+                if (livingMoths.length === 0) {
+                    clearInterval(huntInterval);
+                    return;
+                }
+                
+                // Bird targets most visible moth
+                let targetMoth = null;
+                let highestVisibility = 0;
+                
+                livingMoths.forEach(moth => {
+                    const visibility = getMothVisibility(moth.type);
+                    if (visibility > highestVisibility && Math.random() < 0.7) {
+                        highestVisibility = visibility;
+                        targetMoth = moth;
+                    }
+                });
+                
+                if (targetMoth && Math.random() < highestVisibility) {
+                    huntMoth(birdElement, targetMoth);
+                }
+                
+            }, 3000 + Math.random() * 2000);
+        }
+        
+        function getMothVisibility(mothType) {
+            // How visible is this moth type in current environment?
+            if (currentEnvironment === 'clean') {
+                return mothType === 'dark' ? 0.9 : 0.1; // Dark moths very visible on light bark
+            } else {
+                return mothType === 'light' ? 0.9 : 0.1; // Light moths very visible on dark bark
+            }
+        }
+        
+        function huntMoth(birdElement, targetMoth) {
+            if (!targetMoth.alive) return;
+            
+            // Animate bird hunting behavior
+            birdElement.classList.add('hunting');
+            
+            // Calculate distance for hunting animation
+            const birdRect = birdElement.getBoundingClientRect();
+            const mothRect = targetMoth.element.getBoundingClientRect();
+            
+            // Brief pause then catch
+            setTimeout(() => {
+                if (targetMoth.alive) {
+                    // Moth caught!
+                    targetMoth.element.style.opacity = '0';
+                    targetMoth.element.style.transform = 'scale(0) rotate(180deg)';
+                    targetMoth.alive = false;
+                    totalCaught++;
+                    
+                    // Remove moth after animation
+                    setTimeout(() => {
+                        if (targetMoth.element.parentNode) {
+                            targetMoth.element.remove();
+                        }
+                    }, 500);
+                    
+                    updateBirdStats();
+                }
+                
+                birdElement.classList.remove('hunting');
+            }, 800);
+        }
+        
+        function autoPredation() {
+            autoHuntMode = !autoHuntMode;
+            
+            if (autoHuntMode) {
+                // Add multiple birds for continuous hunting
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => addBird(), i * 1500);
+                }
+                
+                // Continue adding birds periodically
+                const autoInterval = setInterval(() => {
+                    if (!autoHuntMode) {
+                        clearInterval(autoInterval);
+                        return;
+                    }
+                    
+                    if (birds.length < 2) {
+                        addBird();
+                    }
+                }, 5000);
+            }
+        }
+        
+        function clearBirds() {
+            birds.forEach(bird => {
+                if (bird.element.parentNode) {
+                    bird.element.remove();
+                }
+            });
+            birds = [];
+            autoHuntMode = false;
+            updateBirdStats();
+        }
+        
+        function updateBirdStats() {
+            document.getElementById('birdsActive').textContent = birds.filter(bird => 
+                document.body.contains(bird.element)
+            ).length;
+            document.getElementById('totalCaught').textContent = totalCaught;
+        }
+        
+        function highlightVulnerable() {
+            vulnerabilityHighlighted = !vulnerabilityHighlighted;
+            
+            moths.forEach(moth => {
+                if (moth.alive) {
+                    updateMothVulnerability(moth.element, moth.type);
+                }
+            });
+        }
+        
+        function updateMothVulnerability(mothElement, type) {
+            if (!vulnerabilityHighlighted) {
+                mothElement.classList.remove('vulnerable', 'protected');
+                return;
+            }
+            
+            const survivalChance = getSurvivalChance(type);
+            
+            if (survivalChance < 0.5) {
+                mothElement.classList.add('vulnerable');
+                mothElement.classList.remove('protected');
+            } else {
+                mothElement.classList.add('protected');
+                mothElement.classList.remove('vulnerable');
+            }
+        }
+        
+        // Initialize on load
+        window.onload = function() {
+            initializeSimulation();
+        };
+    </script>
+</body>
+</html>
